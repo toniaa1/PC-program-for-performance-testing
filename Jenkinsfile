@@ -14,11 +14,6 @@ pipeline {
             }
         }
         
-        stage('Build Project') {
-            steps {
-                bat 'msbuild scs_project.sln /p:Configuration=Release /p:Platform=x64'
-            }
-        }
         
         stage('Run Tests') {
             steps {
