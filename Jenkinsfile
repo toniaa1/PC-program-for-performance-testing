@@ -10,8 +10,7 @@ pipeline {
         
         stage('Restore Packages') {
             steps {
-                bat 'nuget restore scs_project.sln'
-            }
+                bat '"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe" scs_project.sln /t:restore /p:RestorePackagesConfig=true'            }
         }
         
         stage('Build Project') {
