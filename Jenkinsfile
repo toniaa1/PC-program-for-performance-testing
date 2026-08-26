@@ -8,17 +8,21 @@ pipeline {
             }
         }
         
-        stage('Build Project') {
+        stage('Restore Packages') {
             steps {
-                bat '"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe" scs_project.sln /p:Configuration=Release /p:Platform=x64'
+                bat '"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe" scs_project.sln /t:Restore'
             }
         }
         
+        stage('Build Project') {
+            steps {
+                bat '"C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe" scs_project.sln /p:Configuration=Release /p:Platform=Win32'
+            }
+        }
         
         stage('Run Tests') {
             steps {
-                // Executes the Google Test binary
-                bat 'x64\\Release\\Sample-Test1.exe'
+                bat 'Release\\Sample-Test1.exe'
             }
         }
     }
